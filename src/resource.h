@@ -1,0 +1,9 @@
+#define IDI_APP 1
+#define IDR_INDEX 101
+#define IDR_STYLE 102
+#define IDR_LOGIC 103
+#define IDR_APP 104
+#define IDR_ENGINE 105
+#define IDR_SEARCH 106
+#define IDR_MATCH 107
+#define IDR_MUSIC 108

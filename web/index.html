@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Onde</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="glow" aria-hidden="true"><canvas width="240" height="156"></canvas><canvas width="240" height="156"></canvas></div>
+<nav id="side" aria-label="Playlists">
+  <button id="go-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <div id="side-head">
+    <h1>Playlists</h1>
+    <button id="new-list" class="icon" title="New playlist" aria-label="New playlist"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div id="lists" role="list"></div>
+  <p id="lists-empty">Make a playlist with the + above, or add a song from the search results.</p>
+  <button id="cover" disabled><img id="cover-img" alt="" hidden><svg id="cover-none" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="29"/><circle cx="50" cy="50" r="21"/><circle cx="50" cy="50" r="12"/><circle cx="50" cy="50" r="2.5" class="dot"/></svg><span id="cover-word">Open</span></button>
+</nav>
+<header id="top">
+  <button id="back" class="icon" title="Back" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <form id="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search songs, artists, albums, videos" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+    <div id="suggest" role="listbox" aria-label="Suggestions" hidden></div>
+  </form>
+  <div id="tabs" role="tablist" aria-label="Where to search" hidden><button role="tab" data-tab="music">Music</button><button role="tab" data-tab="youtube">All YouTube</button></div>
+  <div id="toast" role="status" aria-live="polite"><span></span><button hidden></button></div>
+  <button id="open-settings" class="icon" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button>
+</header>
+<main id="stage"></main>
+<footer id="bar" aria-label="Player">
+  <div id="now">
+    <div id="now-text"><strong id="title">Nothing playing</strong><span id="author"></span></div>
+    <button id="add-now" class="icon" title="Add to playlist" aria-label="Add to playlist" aria-expanded="false" disabled><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="song-only" title="Play the song alone, without the clip’s extra scenes" hidden>Song only</button>
+    <button id="mode"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span></button>
+  </div>
+  <div id="controls">
+    <div id="buttons">
+      <button id="prev" class="icon" title="Previous" aria-label="Previous" disabled><svg viewBox="0 0 24 24" class="fill"><path d="M19 5.5v13L9 12zM5 5.5h2.2v13H5z"/></svg></button>
+      <button id="play" title="Play" aria-label="Play" disabled><svg viewBox="0 0 24 24" class="fill i-play"><path d="M8.5 5.3v13.4L19 12z"/></svg><svg viewBox="0 0 24 24" class="fill i-pause"><path d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z"/></svg></button>
+      <button id="next" class="icon" title="Next" aria-label="Next" disabled><svg viewBox="0 0 24 24" class="fill"><path d="M5 5.5v13L15 12zM16.8 5.5H19v13h-2.2z"/></svg></button>
+    </div>
+    <div id="timeline"><time id="cur">0:00</time>
+      <div id="seek" role="slider" tabindex="0" aria-label="Position in the track" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="groove"><div id="played"></div></div><div id="needle"></div></div>
+      <time id="dur">0:00</time></div>
+  </div>
+  <div id="right">
+    <div id="sound" hidden><b id="kbps"></b><span id="codec"></span></div>
+    <button id="queue-open" class="icon" title="Queue (Q)" aria-label="Queue" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 11h12M4 16h7"/><path d="M15.500 14.500v6l5-3z" class="fill"/></svg></button>
+    <button id="big" class="icon" title="Big player (F)" aria-label="Big player" aria-pressed="false" disabled><svg viewBox="0 0 24 24"><path d="M14 4.5h5.500v5.500M19.500 4.500l-6.500 6.500M10 19.500H4.500V14M4.500 19.500l6.500-6.500"/></svg></button>
+    <button id="lyrics" class="icon" title="Lyrics" aria-label="Lyrics" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 10.5h9M5 15h12M5 19.5h7"/></svg></button>
+    <button id="picture" class="icon" title="Show video" aria-label="Show video" aria-pressed="false" disabled><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M10.5 9.5v5l4-2.5z" class="fill"/></svg></button>
+    <button id="size" class="icon" title="Make video smaller" aria-label="Make video smaller" hidden><svg viewBox="0 0 24 24"><path/></svg></button>
+    <div id="loud">
+      <button id="mute" class="icon" title="Mute" aria-label="Mute"><svg viewBox="0 0 24 24"><path/></svg></button>
+      <input id="volume" type="range" min="0" max="10" step="1" value="10" aria-label="Volume">
+      <output id="level" for="volume" aria-hidden="true">10</output>
+    </div>
+  </div>
+</footer>
+<aside id="queue" aria-label="Queue" inert><div class="q-head"><h2>Queue</h2><button id="queue-close" class="icon" title="Close (Q)" aria-label="Close the queue"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="queue-body"></div></aside>
+<div id="menu" role="menu" hidden></div>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
