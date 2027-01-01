@@ -1,6 +1,6 @@
 <p align="center"><img src="src/icon.png" width="112" alt=""></p>
 <h1 align="center">Onde</h1>
-<p align="center"><b>All of YouTube's music, in its best sound.</b><br>Fast, smooth and free, for Windows.</p>
+<p align="center"><b>All of YouTube's music, in its best quality.</b><br>Fast, smooth and free, for Windows.</p>
 <p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="#compared">Compared</a> · <a href="#free-or-premium">Free or Premium</a> · <a href="#legal">Legal</a></p>
 
 ![A playlist in Onde](docs/playlist.png)
@@ -17,7 +17,7 @@ Windows 10 or 11, 64-bit. Keep `WebView2Loader.dll` beside `Onde.exe`.
 
 - **Plays all of YouTube:** songs, albums, remixes, live sets.
 - **Best sound by default:** the highest quality your account can get, from the first song, with the kbps on screen. YouTube Music starts at Normal, [up to 128 kbps](https://support.google.com/youtubemusic/answer/9076559), until you change it.
-- **Finds the original:** if a fan upload has an official release of the same recording, that one plays.
+- **Finds the original:** if a fan upload has an official release of the same recording, that one plays instead.
 - **Fast and smooth:** ready in under a second, and about 0.3 seconds from click to sound.
 - **Your music, your order:** playlists, queue, repeat, and similar music when a list ends.
 - **Lyrics in time** with the song, a full-screen player, and five styles coloured by the cover.
@@ -33,12 +33,11 @@ Windows 10 or 11, 64-bit. Keep `WebView2Loader.dll` beside `Onde.exe`.
 |---|---|---|---|---|
 | Download | **0.4 MB** | None | 127 MB | 152 MB |
 | Size on disk | **0.8 MB** | Uses Edge | 400 MB | 361 MB |
-| Ready to play | **0.9 s** | 0.9 s | 2.1 s | 1.1 s |
-| Memory | **630 MB** | 690 MB | 750 MB | 820 MB |
-| Processor, of one core | **5%** | 5% | 12% | 5% |
+| Startup | **0.9 s** | 0.9 s | 2.1 s | 1.1 s |
+| Memory | **530 MB** | 700 MB | 800 MB | 780 MB |
 | Scrolling 100 songs, 200 Hz screen | **198 fps** | 187 fps | 65 fps | 187 fps |
-| Longest pause while scrolling | **0.05 s** | 0.28 s | 0.32 s | 0.28 s |
-| Sound, free account | Opus, 133 kbps | Same | Same | Same |
+| Longest stutter while scrolling | **0.05 s** | 0.28 s | 0.32 s | 0.28 s |
+| Sound, free account | ~ 133 kbps | Same | Same | Same |
 
 ## Free or Premium
 
@@ -46,7 +45,7 @@ Both work. **Settings** shows which one you have.
 
 | | Free Google account | YouTube Premium |
 |---|---|---|
-| Sound | Opus, 120 to 150 kbps | Opus, 250 to 300 kbps |
+| Sound | 120 to 150 kbps | 250 to 300 kbps |
 | Ads | Yes | No |
 
 <sub>Typical values for official songs. Some uploads have less.</sub>
