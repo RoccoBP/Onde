@@ -19,7 +19,7 @@
 #include "resource.h"
 
 using std::wstring;
-static const wchar_t* kVersion = L"1.4";
+static const wchar_t* kVersion = L"1.4.1";
 static const wchar_t* kOrigin = L"http://tonearm.localhost/";
 static const wchar_t* kClass = L"TonearmWindow";
 enum { WM_TRAY = WM_APP + 1, WM_SHOWME = WM_APP + 2, TIMER_QUIT = 1, TIMER_SEEN = 2 };

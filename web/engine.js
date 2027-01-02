@@ -84,6 +84,19 @@ body *{visibility:hidden!important}
 
   const apiOf = () => { const el = document.querySelector('ytmusic-player') || {}; return [el.playerApi, el.inst && el.inst.playerApi, el.polymerController && el.polymerController.playerApi].find((a) => a && typeof a.loadVideoByPlayerVars === 'function' && typeof a.preloadVideoByPlayerVars === 'function'); };
 
+  let from = 0;
+  function holdStart() {
+    const api = apiOf();
+    if (!api || api.ondeStart) return;
+    const load = api.loadVideoByPlayerVars;
+    api.loadVideoByPlayerVars = function (vars, ...rest) {
+      if (vars && want.has(vars.video_id)) vars.start = from;
+      return load.call(this, vars, ...rest);
+    };
+    api.ondeStart = true;
+  }
+  const startsLate = () => { const v = video(); return !!v && (v.played.length ? v.played.start(0) : v.currentTime) > 0.25; };
+
   function prepare() {
     const p = player();
     if (!p) return false;
@@ -91,6 +104,7 @@ body *{visibility:hidden!important}
       if (!queueEl() || !window.ytcfg) return false;
       window.ytcfg.set('AUDIO_QUALITY', 'AUDIO_QUALITY_HIGH');
       holdAutoplay();
+      holdStart();
     } else {
       if (!document.querySelector('ytd-app')) return false;
       try { if (p.getDrcUserPreference() !== 0) p.setDrcUserPreference(0); } catch (_) {}
@@ -150,6 +164,7 @@ body *{visibility:hidden!important}
   async function open(id, mine, start) {
     const p = player();
     want = new Set([id]);
+    from = start || 0;
     const here = p.getVideoData().video_id === id && [0, 1, 2, 5].includes(p.getPlayerState()) && !p.getVideoData().errorCode;
     if (here) {
       p.seekTo(start || 0, true);
@@ -157,7 +172,7 @@ body *{visibility:hidden!important}
     } else {
       go(id);
     }
-    let t0 = now(), kicked = 0, sought = !start;
+    let t0 = now(), kicked = 0, sought = !start, rewinds = here || start ? 3 : 0, rewound = 0;
     while (now() - t0 < 15000) {
       await wait(40);
       if (mine !== job) return 'old';
@@ -178,6 +193,10 @@ body *{visibility:hidden!important}
         if (v && v.paused && !adPaused && now() - kicked > 700) { kicked = now(); p.playVideo(); }
         continue;
       }
+      if (rewinds < 3 && !(r.videoDetails && r.videoDetails.isLive) && startsLate()) {
+        if (now() - rewound > 400) { rewound = now(); rewinds++; p.seekTo(0, true); }
+        continue;
+      }
       const state = p.getPlayerState();
       if (state === 1) {
         if (!sought) { p.seekTo(start, true); sought = true; continue; }
@@ -194,7 +213,7 @@ body *{visibility:hidden!important}
     want = new Set([id]);
     player().loadVideoByPlayerVars({ video_id: id, aac_high: !!cfg('IS_SUBSCRIBER'), start: start || 0 });
     await wait(250);
-    const result = mine === job ? await open(id, mine, 0) : 'old';
+    const result = mine === job ? await open(id, mine, start) : 'old';
     allowAac = false;
     return result;
   }
